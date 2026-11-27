@@ -1,0 +1,22 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: netpulse-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: netpulse_db
+      POSTGRES_USER: netpulse_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - netpulse_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netpulse_user -d netpulse_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  netpulse_postgres_data:

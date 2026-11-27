@@ -1,0 +1,454 @@
+
+@import "tailwindcss";
+
+/* =================================
+   NETPULSE - GLOBAL DESIGN SYSTEM
+================================= */
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color: #172033;
+  background: #f5f7fb;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+
+/* =========================================
+   NETPULSE - NETWORK MONITORING
+========================================= */
+
+.monitoring-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.monitoring-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.monitoring-eyebrow {
+  color: #3478f6;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.monitoring-heading h1 {
+  margin: 7px 0;
+  color: #172033;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.monitoring-heading p,
+.monitoring-section-header p,
+.monitoring-panel-header p {
+  margin: 0;
+  color: #8792a3;
+  font-size: 11px;
+}
+
+.monitoring-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  color: #ffffff;
+  background: #3478f6;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.monitoring-refresh:hover {
+  background: #205bc0;
+}
+
+.monitoring-refresh:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.monitoring-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  border: 1px solid #dcefe5;
+  border-radius: 8px;
+  color: #15976c;
+  background: #f1faf5;
+  font-size: 10px;
+}
+
+.monitoring-status-bar > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.monitoring-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a37a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 122, 0.12);
+}
+
+.monitoring-status-bar > span {
+  color: #718b80;
+}
+
+.monitoring-error {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  color: #b42318;
+  background: #fef2f2;
+  font-size: 11px;
+}
+
+.monitoring-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.monitoring-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e9edf3;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.monitoring-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.monitoring-stat-icon.blue {
+  color: #3478f6;
+  background: #edf4ff;
+}
+
+.monitoring-stat-icon.green {
+  color: #15976c;
+  background: #eaf8f2;
+}
+
+.monitoring-stat-icon.orange {
+  color: #d18a27;
+  background: #fff5e6;
+}
+
+.monitoring-stat-icon.red {
+  color: #d34e4e;
+  background: #fff0f0;
+}
+
+.monitoring-stat-card span,
+.monitoring-stat-card small {
+  display: block;
+  color: #8792a3;
+  font-size: 10px;
+}
+
+.monitoring-stat-card strong {
+  display: block;
+  margin: 5px 0;
+  color: #172033;
+  font-size: 22px;
+}
+
+.monitoring-section-header {
+  margin-bottom: -8px;
+}
+
+.monitoring-section-header h2 {
+  margin: 0 0 5px;
+  color: #172033;
+  font-size: 16px;
+}
+
+.monitoring-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.monitoring-metric-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e9edf3;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.monitoring-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #8792a3;
+  font-size: 10px;
+}
+
+.monitoring-metric-top svg {
+  color: #3478f6;
+}
+
+.monitoring-metric-card > strong {
+  display: block;
+  margin: 14px 0 12px;
+  color: #172033;
+  font-size: 25px;
+}
+
+.monitoring-metric-card > strong small {
+  color: #8792a3;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.monitoring-progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #edf2fb;
+}
+
+.monitoring-progress > div {
+  height: 100%;
+  border-radius: inherit;
+  background: #3478f6;
+  transition: width 0.3s ease;
+}
+
+.monitoring-progress.memory > div {
+  background: #16a37a;
+}
+
+.monitoring-metric-card > small,
+.monitoring-metric-caption {
+  display: block;
+  margin-top: 10px;
+  color: #98a1b0;
+  font-size: 10px;
+}
+
+.monitoring-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e9edf3;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.monitoring-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.monitoring-panel-header h2 {
+  margin: 0 0 6px;
+  color: #172033;
+  font-size: 14px;
+}
+
+.monitoring-device-select {
+  max-width: 220px;
+  min-height: 35px;
+  padding: 0 10px;
+  border: 1px solid #e1e6ee;
+  border-radius: 6px;
+  outline: none;
+  color: #344054;
+  background: #ffffff;
+  font-size: 10px;
+}
+
+.monitoring-device-select:focus {
+  border-color: #3478f6;
+}
+
+.monitoring-chart {
+  width: 100%;
+  height: 280px;
+  padding: 20px 15px 15px;
+}
+
+.monitoring-unit,
+.monitoring-count {
+  padding: 6px 9px;
+  border-radius: 5px;
+  color: #3478f6;
+  background: #edf4ff;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.monitoring-empty {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: 25px;
+  color: #98a1b0;
+  font-size: 11px;
+  text-align: center;
+}
+
+.monitoring-table {
+  min-width: 800px;
+}
+
+.monitoring-empty-cell {
+  padding: 35px !important;
+  color: #98a1b0 !important;
+  text-align: center;
+}
+
+.monitoring-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0 4px;
+  border-top: 1px solid #e9edf3;
+  color: #98a1b0;
+  font-size: 10px;
+}
+
+.monitoring-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 250px;
+  color: #8792a3;
+  font-size: 12px;
+}
+
+.monitoring-spin {
+  animation: monitoring-spin 1s linear infinite;
+}
+
+@keyframes monitoring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive monitoring layout */
+
+@media (max-width: 1100px) {
+  .monitoring-summary,
+  .monitoring-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .monitoring-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .monitoring-summary,
+  .monitoring-metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .monitoring-status-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .monitoring-panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .monitoring-device-select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .monitoring-chart {
+    height: 240px;
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+
+  .monitoring-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
