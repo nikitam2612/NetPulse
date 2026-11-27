@@ -140,7 +140,7 @@ npm install
 npm run dev
 ```
 
-Frontend: http://localhost:5173
+- **Frontend:** [Open NetPulse](http://localhost:5173)
 
 The default API URL is `http://127.0.0.1:8000/api/v1`. It can be overridden using `VITE_API_BASE_URL`.
 
